@@ -1,0 +1,33 @@
+{
+  "id": "feishu-docs",
+  "name": "Feishu Docs Tools",
+  "description": "Agent tools for Feishu document operations (create/read/update/search/folder/wiki) with a generic OpenAPI passthrough.",
+  "version": "0.1.0",
+  "configSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "enabled": { "type": "boolean", "default": true },
+      "appId": { "type": "string" },
+      "appSecret": { "type": "string" },
+      "authType": { "type": "string", "enum": ["tenant", "user"], "default": "tenant" },
+      "userAccessToken": { "type": "string" },
+      "baseUrl": { "type": "string", "default": "https://open.feishu.cn" },
+      "timeoutMs": { "type": "integer", "minimum": 1000, "maximum": 120000, "default": 30000 },
+      "defaultWikiSpaceId": { "type": "string" },
+      "defaultWikiParentNodeToken": { "type": "string" },
+      "defaultWikiBasePath": { "type": "string", "default": "/" }
+    }
+  },
+  "uiHints": {
+    "appId": { "label": "Feishu App ID" },
+    "appSecret": { "label": "Feishu App Secret", "sensitive": true },
+    "authType": { "label": "Auth Type" },
+    "userAccessToken": { "label": "User Access Token", "sensitive": true, "advanced": true },
+    "baseUrl": { "label": "Feishu OpenAPI Base URL", "advanced": true },
+    "timeoutMs": { "label": "HTTP Timeout (ms)", "advanced": true },
+    "defaultWikiSpaceId": { "label": "Default Wiki Space ID" },
+    "defaultWikiParentNodeToken": { "label": "Default Wiki Parent Node Token" },
+    "defaultWikiBasePath": { "label": "Default Wiki Base Path" }
+  }
+}
